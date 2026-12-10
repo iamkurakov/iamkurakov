@@ -325,6 +325,38 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 
 
 /* AI COURSE — glowing letters in a dark envelope; CSS shapes remain animatable */
+.course-program {
+  --course-yellow:#ffda3c;
+  --course-rail-width:clamp(13px,2.3vw,32px);
+  --course-rail-inset:clamp(0px,calc((100% - 1440px) / 2),120px);
+  --px:clamp(25px,6vw,65px);
+  position:relative;
+}
+.course-rail {
+  position:absolute;
+  top:0;
+  bottom:0;
+  z-index:12;
+  width:var(--course-rail-width);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  writing-mode:vertical-rl;
+  font-size:clamp(8px,1.15vw,12px);
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#201900;
+  background:repeating-linear-gradient(135deg,#f1bd22 0 7px,var(--course-yellow) 7px 14px);
+  box-shadow:0 0 20px #ffd32c26;
+  pointer-events:none;
+  user-select:none;
+}
+.course-rail--left {left:var(--course-rail-inset);transform:rotate(180deg)}
+.course-rail--right {right:var(--course-rail-inset)}
+.course-rail span {white-space:nowrap;word-spacing:.18em}
 #ai-course{overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 50%,rgba(158,41,20,.14),transparent 65%),#09080b;padding:clamp(36px,5vw,70px) 0 clamp(66px,8vw,115px)}
 #ai-course .wrap{max-width:1320px}
 .course-shell{display:flex;align-items:center;flex-direction:column;position:relative;isolation:isolate;overflow:visible}
@@ -351,12 +383,9 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 #ai-course h2{font-family:'Jost',sans-serif;font-size:clamp(28px,4.1vw,49px);line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#fff5e7;max-width:640px}
 #ai-course h2 strong{font-weight:600;color:#ffe2ad}
 .course-description{max-width:570px;margin-top:20px;font-size:clamp(14px,1.45vw,18px);font-weight:400;line-height:1.5;color:#fff1df}
-.course-sale{display:none}.course-sale.is-active{display:block}
-.course-old-price{font-size:clamp(18px,2.8vw,30px);font-weight:500;color:rgba(255,238,220,.72);text-decoration:line-through}
-.course-price{font-family:'Jost',sans-serif;font-size:clamp(38px,6.4vw,72px);font-weight:600;line-height:1.13;letter-spacing:-.05em;white-space:nowrap;color:#fff5d5}
-.course-deadline{margin-top:10px;font-size:clamp(11px,1.16vw,14px);line-height:1.36;color:#fff1e0}
-.course-countdown{color:#fff4bb;font-weight:600;font-variant-numeric:tabular-nums}
-.course-price-detail{margin-top:10px;font-weight:500;font-size:clamp(14px,1.6vw,19px);color:#fff4df}
+.course-description + .course-description{margin-top:10px}
+.course-pricing-link{color:#ffda79}
+.course-pricing-link:hover{color:#fff1bf}
 .course-outcomes{display:grid;gap:9px;list-style:none;max-width:580px;margin-top:16px}
 .course-outcomes li{position:relative;text-align:left;padding-left:18px;font-size:clamp(13px,1.44vw,17px);line-height:1.27;font-weight:400;color:#fff1df}
 .course-outcomes li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#fff0be;box-shadow:0 0 9px #ffdf99}
@@ -383,9 +412,6 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
  .course-eyebrow{font-size:12px;letter-spacing:.1em;margin-bottom:12px}
  #ai-course h2{font-size:clamp(27px,7.5vw,41px)}
  .course-description{font-size:clamp(13px,3.65vw,16px);line-height:1.44;margin-top:14px}
- .course-price{font-size:clamp(38px,10.3vw,60px)}
- .course-old-price{font-size:21px}
- .course-price-detail{font-size:15px}
  .course-outcomes{gap:7px;margin-top:14px}.course-outcomes li{font-size:clamp(12px,3.6vw,15px);padding-left:15px}
  .course-stats{grid-template-columns:1fr;gap:12px;margin-top:10px}.course-stat{gap:3px}.course-stat strong{font-size:clamp(29px,8vw,41px)}.course-stat span{font-size:13px}
  .course-footer{gap:16px}.course-telegram{width:100%;max-width:420px}.course-actions{left:calc(1% + 16px);right:calc(1% + 16px);bottom:91px}.course-arrow{width:44px;height:44px}
@@ -400,21 +426,21 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 
 /* Special-price promotion: detachable taped foil sticker on the fixed envelope front.
    Keep the original letter/flap transitions and arrow layers intact. */
-.course-blackfriday{position:absolute;z-index:7;left:50%;bottom:40px;width:clamp(210px,43%,390px);height:clamp(103px,15vw,158px);transform:translateX(-50%) rotate(-1deg);display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;isolation:isolate;background:linear-gradient(155deg,rgba(52,42,39,.95),rgba(14,13,15,.97) 55%,rgba(53,42,35,.93));border:1px solid rgba(251,206,143,.24);box-shadow:0 13px 28px rgba(0,0,0,.7),inset 0 0 34px rgba(255,211,128,.08)}
-.course-blackfriday.is-active{display:flex}
-.course-blackfriday-digits{position:relative;z-index:1;display:block;white-space:normal;text-align:center;font-family:'Jost',sans-serif;font-size:clamp(30px,3.3vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.04;background:linear-gradient(180deg,#fff8ae 0%,#ffd21b 14%,#f5a500 34%,#fff89c 43%,#e88b00 54%,#ffcf06 72%,#965008 91%,#ffec78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffcb2f;filter:drop-shadow(1px 2px 0 #9e5500) drop-shadow(2px 4px 0 #562800) drop-shadow(0 0 8px rgba(255,174,0,.4))}
+.course-sale-sticker{position:absolute;z-index:7;left:50%;bottom:40px;width:clamp(210px,43%,390px);height:clamp(103px,15vw,158px);transform:translateX(-50%) rotate(-1deg);display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;isolation:isolate;background:linear-gradient(155deg,rgba(52,42,39,.95),rgba(14,13,15,.97) 55%,rgba(53,42,35,.93));border:1px solid rgba(251,206,143,.24);box-shadow:0 13px 28px rgba(0,0,0,.7),inset 0 0 34px rgba(255,211,128,.08)}
+.course-sale-sticker:not([hidden]){display:flex}
+.course-sale-sticker-text{position:relative;z-index:1;display:block;white-space:normal;text-align:center;font-family:'Jost',sans-serif;font-size:clamp(30px,3.3vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.04;background:linear-gradient(180deg,#fff8ae 0%,#ffd21b 14%,#f5a500 34%,#fff89c 43%,#e88b00 54%,#ffcf06 72%,#965008 91%,#ffec78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffcb2f;filter:drop-shadow(1px 2px 0 #9e5500) drop-shadow(2px 4px 0 #562800) drop-shadow(0 0 8px rgba(255,174,0,.4))}
 .course-tape{position:absolute;z-index:2;width:clamp(45px,8vw,75px);height:clamp(21px,3vw,34px);background:repeating-linear-gradient(120deg,rgba(255,255,255,.13) 0 2px,transparent 2px 8px),linear-gradient(160deg,rgba(226,211,194,.53),rgba(181,167,152,.32) 46%,rgba(229,222,209,.49));border:1px solid rgba(255,245,227,.22);box-shadow:0 2px 7px rgba(0,0,0,.38);clip-path:polygon(0 4%,98% 0,94% 96%,3% 100%)}
 .course-tape--top{top:-12px;left:-27px;transform:rotate(-34deg)}
 .course-tape--bottom{right:-24px;bottom:-10px;transform:rotate(-36deg)}
 @media(max-width:760px){
- .course-blackfriday{bottom:48px;width:52%;min-width:190px;height:105px}
- .course-blackfriday-digits{font-size:clamp(23px,5.5vw,30px)}
+ .course-sale-sticker{bottom:48px;width:52%;min-width:190px;height:105px}
+ .course-sale-sticker-text{font-size:clamp(23px,5.5vw,30px)}
  .course-tape{width:48px;height:24px}
  .course-tape--top{left:-18px}.course-tape--bottom{right:-14px}
 }
 @media(max-width:380px){
- .course-blackfriday{min-width:170px;height:97px}
- .course-blackfriday-digits{font-size:23px}
+ .course-sale-sticker{min-width:170px;height:97px}
+ .course-sale-sticker-text{font-size:23px}
 }
 
 /* Third course envelope: four experience metrics in a 2x2 grid */
@@ -435,6 +461,86 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 }
 
 
+
+/* COURSE PRICING AND PARTICIPANT CASES */
+#course-pricing {
+  --pricing-line:#3f3327;
+  background:radial-gradient(ellipse at 16% 0%,#382216 0%,transparent 60%),var(--bg1);
+  border-block:1px solid var(--br2);
+}
+.course-pricing-heading {margin-bottom:clamp(24px,4vw,46px)}
+.course-pricing-heading .label:not([hidden]) {display:block;margin-bottom:12px;color:#ffcb71}
+.course-pricing-heading h2 {max-width:900px}
+.course-pricing-heading .lead {margin-top:10px;color:#e2ccae}
+.course-pricing-table {
+  width:100%;
+  table-layout:fixed;
+  border:1px solid var(--pricing-line);
+  border-spacing:0;
+  border-radius:var(--r);
+  overflow:hidden;
+  background:#161318;
+  text-align:left;
+}
+.course-pricing-table th,.course-pricing-table td {padding:clamp(14px,2.4vw,30px);vertical-align:top}
+.course-pricing-table thead th {background:#211a1a;font-weight:500;color:#dfc5a6}
+.course-pricing-table thead th:first-child {width:25%}
+.course-pricing-table tbody th,.course-pricing-table tbody td {border-top:1px solid var(--pricing-line)}
+.course-pricing-table tr > :not(:first-child) {border-left:1px solid var(--pricing-line)}
+.course-pricing-table tbody th {font-weight:500}
+.course-pricing-table tr.is-current > * {background:#32231a}
+.course-pricing-table tr.is-current > th {box-shadow:inset 3px 0 var(--course-yellow)}
+.course-pricing-table tr.is-expired {color:#bbb0a5}
+.course-pricing-table .is-expired .course-pricing-amount {color:inherit}
+.course-pricing-date {display:block;font-size:clamp(17px,2.3vw,24px);line-height:1.15}
+.course-pricing-note {display:block;margin-top:6px;color:#c8b6a3;font-size:13px;font-weight:400;line-height:1.35}
+.course-pricing-status {
+  display:inline-block;
+  margin-top:10px;
+  border-radius:100px;
+  padding:3px 10px;
+  font-size:11px;
+  font-weight:600;
+  color:#dfc5a6;
+  background:#302822;
+}
+.course-pricing-table .is-current .course-pricing-status {
+  color:#231908;
+  background:var(--course-yellow);
+}
+.course-pricing-status[hidden],.course-pricing-cta[hidden] {display:none}
+.course-pricing-old {display:block;color:#c6ad94;font-size:clamp(13px,1.65vw,18px);text-decoration-color:#f7ac70;text-decoration-thickness:1px}
+.course-pricing-amount {display:block;color:#fff0d7;font-size:clamp(22px,4.2vw,52px);font-weight:600;line-height:1.12;letter-spacing:-.045em;white-space:nowrap}
+.course-pricing-cta {margin-top:16px;max-width:100%;text-align:center;font-size:12px;line-height:1.25;text-wrap:balance}
+.course-pricing-terms {margin-top:16px;max-width:730px;color:#e2ccae;font-size:clamp(14px,1.6vw,16px)}
+.course-pricing-format {display:none}
+#course-cases {background:var(--bg1);border-bottom:1px solid var(--br2)}
+.course-case-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(22px,4vw,38px)}
+.course-case {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:clamp(18px,3vw,34px);
+  border:1px solid var(--br2);
+  border-radius:var(--r);
+  background:var(--bg2);
+}
+.course-case h3 {font-size:clamp(25px,3vw,37px)}
+.course-case blockquote {flex:1;color:var(--t);font-size:clamp(15px,1.75vw,18px);font-weight:400}
+.course-case footer {padding:14px 0 0;border-top:1px solid var(--br2);background:none;color:#c8b6a3;font-size:14px}
+.course-case footer strong {color:#ffcb71;font-weight:600}
+@media(max-width:640px) {
+  .course-pricing-table,.course-pricing-table tbody {display:block}
+  .course-pricing-table thead {clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .course-pricing-table tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-pricing-table tbody th {grid-column:1/-1}
+  .course-pricing-table tbody th,.course-pricing-table tbody td {padding:12px 10px}
+  .course-pricing-table tbody tr:first-child th {border-top:0}
+  .course-pricing-table tr > td:first-of-type {border-left:0}
+  .course-pricing-format {display:block;margin-bottom:7px;color:#dfc5a6;font-size:12px;line-height:1.25}
+  .course-pricing-cta {width:100%;padding:9px 6px;font-size:10px}
+  .course-case-grid {grid-template-columns:1fr}
+}
 
 /* COURSE INCLUDES — five-part programme summary */
 #course-includes{background:var(--bg1);border-top:1px solid var(--br);padding:clamp(68px,7vw,104px) 0}
@@ -884,6 +990,7 @@ section[id] { scroll-margin-top:74px; }
 
 <dialog id="mob" aria-label="Меню сайта">
 <button class="mob-close" id="mob-close" aria-label="Закрыть">✕</button>
+<a href="#ai-course" onclick="closeMob()">Курс</a>
 <a href="#services" onclick="closeMob()">Услуги</a>
 <a href="#cases" onclick="closeMob()">Кейсы</a>
 <a href="#owner" onclick="closeMob()">Разница есть</a>
@@ -895,6 +1002,7 @@ section[id] { scroll-margin-top:74px; }
 <nav id="nav">
 <a href="#hero" class="nav-logo">Евгений Кураков</a>
 <ul class="nav-links">
+<li><a href="#ai-course">Курс</a></li>
 <li><a href="#cases">Кейсы</a></li>
 <li><a href="#services">Услуги</a></li>
 <li><a href="#stats">Опыт</a></li>
@@ -929,37 +1037,40 @@ section[id] { scroll-margin-top:74px; }
 
 
 
-<section id="services"><div class="wrap"><h2>Какие задачи можно передать ИИ</h2><ul class="service-list">
-<li><a href="/services/ai-1c/">Подключение ИИ к 1С</a><p>Подключаю ИИ к 1С через MCP в режиме чтения. Руководитель задаёт вопрос о долгах, продажах или запасах и получает ответ с периодом и источником расчёта.</p></li>
-<li><a href="/services/1c-development/">Доработка 1С с помощью ИИ-агентов</a><p>Разрабатываю расширения для конкретного релиза 1С. Агент помогает писать код, а пользователь принимает изменение по своему рабочему сценарию на тестовой базе.</p></li>
-<li><a href="/services/ai-correspondence/">Автоматизация корпоративной переписки</a><p>Настраиваю разбор входящей почты, маршрутизацию и подготовку ответов. Сотрудник видит исходное письмо, предложенный текст и причину передачи обращения в его отдел.</p></li>
-<li><a href="/services/document-processing/">Обработка заявок из PDF и Excel для 1С</a><p>Настраиваю перенос позиций из заявок в проект документа 1С. Сотрудник получает строки заказа, исходное вложение и список расхождений, требующих решения.</p></li>
-<li><a href="/services/speech-ai/">Расшифровка совещаний и протоколы встреч</a><p>Помогаю командам превращать записи встреч в протоколы и списки поручений. Для работы с совещаниями есть готовый продукт Деловойс. Для внутренних процессов можно спроектировать отдельное голосовое решение.</p></li>
-<li><a href="/services/business-analytics/">Управленческая аналитика по данным предприятия</a><p>Помогаю руководителю разобраться в изменениях продаж, запасов, себестоимости и долгов. Учётная система даёт исходные суммы, а анализ помогает найти операции, которые объясняют отклонение.</p></li>
-</ul>
-<p class="section-links"><a href="/services/">Все услуги</a> · <a href="/guides/first-ai-pilot/">Как выбрать первый процесс</a> · <a href="/about/">Об эксперте</a></p></div></section>
-<section id="ai-course" data-screen-label="Обучение ИИ" aria-label="Корпоративный курс по искусственному интеллекту">
+<div class="course-program">
+<div class="course-rail course-rail--left" aria-hidden="true"><span>
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+</span></div>
+<div class="course-rail course-rail--right" aria-hidden="true"><span>
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+    Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp; Три уровня работы с нейросетями &nbsp; ● &nbsp;
+</span></div>
+<section id="ai-course" data-screen-label="Обучение ИИ" aria-label="Три уровня работы с нейросетями">
 <div class="wrap">
 <div class="course-shell fi">
-<div class="course-stage" aria-label="Раскрывающийся конверт с информацией о курсе">
+<div class="course-stage">
 <div class="course-envelope-back" aria-hidden="true"></div>
 <div class="course-envelope-flap" aria-hidden="true"></div>
 <div class="course-letter">
 <div class="course-slides" aria-live="polite" aria-atomic="true">
 <div class="course-slide is-active" id="course-slide-1" aria-hidden="false">
-<p class="course-eyebrow">Корпоративное обучение вашей команды</p>
-<h2>Практический курс, <strong>где команда самостоятельно реализует задачу.</strong></h2>
-<p class="course-description">За месяц ваша команда научится использовать искусственный интеллект для рабочих задач. Вместе выберем один процесс, создадим решение и научим сотрудников развивать его самостоятельно.</p>
+<p class="course-eyebrow">Авторский курс Евгения Куракова</p>
+<h2>Три уровня работы <strong>с нейросетями</strong></h2>
+<p class="course-description">После прохождения курса ты освоишь их все.</p>
+<p class="course-description">На корпоративном курсе команда за месяц автоматизирует один рабочий процесс и научится развивать решение самостоятельно.</p>
 </div>
 <div class="course-slide" id="course-slide-2" aria-hidden="true" hidden>
-<p class="course-eyebrow">Стоимость и формат</p>
-<div id="course-sale" class="course-sale" aria-label="Акционная стоимость курса">
-<div class="course-old-price">160 000 ₽</div>
-<div class="course-price">120 000 ₽</div>
-<p class="course-deadline">Акция до 18 ноября включительно · осталось <span class="course-countdown" id="course-countdown" role="timer">—</span></p>
-</div>
-<div id="course-regular-price" class="course-price">160 000 ₽</div>
-<p class="course-price-detail">5 практических встреч за месяц</p>
+<p class="course-eyebrow">Формат корпоративного курса</p>
+<h2>5 практических встреч за месяц</h2>
 <ul class="course-outcomes">
 <li>Работающая автоматизация на предприятии</li>
 <li>Обученная команда</li>
@@ -978,10 +1089,10 @@ section[id] { scroll-margin-top:74px; }
 </div>
 </div>
 <div class="course-envelope-front" aria-hidden="true"></div>
-<div class="course-blackfriday" id="course-blackfriday" aria-label="Специальная цена на обучение">
+<div class="course-sale-sticker" id="course-sale-sticker" hidden>
  <span class="course-tape course-tape--top" aria-hidden="true"></span>
  <span class="course-tape course-tape--bottom" aria-hidden="true"></span>
- <span class="course-blackfriday-digits">Специальная<br>цена</span>
+ <span class="course-sale-sticker-text">Новогодняя<br>распродажа</span>
 </div>
 <div class="course-fold left" aria-hidden="true"></div>
 <div class="course-fold right" aria-hidden="true"></div>
@@ -991,7 +1102,8 @@ section[id] { scroll-margin-top:74px; }
 </div>
 </div>
 <div class="course-footer">
-<a class="course-telegram" href="https://t.me/kurakoveb" target="_blank" rel="noopener noreferrer">Обсудить обучение в Telegram <span aria-hidden="true">↗</span></a>
+<a class="course-telegram" href="https://t.me/kurakoveb" target="_blank" rel="noopener noreferrer">Обсудить обучение в Telegram</a>
+<a class="btn btn-b course-pricing-link" href="#course-pricing">Смотреть стоимость</a>
 </div>
 
 <div class="referral-notice" id="referral-notice" hidden role="status">
@@ -1039,6 +1151,123 @@ section[id] { scroll-margin-top:74px; }
 </div>
 </section>
 
+<section id="course-pricing" aria-labelledby="course-pricing-title">
+<div class="wrap">
+  <div class="course-pricing-heading">
+    <span class="label" id="course-pricing-sale">Новогодняя распродажа</span>
+    <h2 id="course-pricing-title">Зафиксируй лучшую цену на курс сейчас</h2>
+    <p class="lead" id="course-pricing-start">Обучение начни с начала 2027 года.</p>
+  </div>
+  <table class="course-pricing-table" role="table" aria-label="Стоимость курса по датам и форматам">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Период</th>
+      <th scope="col" role="columnheader">Полный курс</th>
+      <th scope="col" role="columnheader">Индивидуальный курс</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader">
+        <span class="course-pricing-date">До 20 декабря</span>
+        <span class="course-pricing-note">Включительно</span>
+        <span class="course-pricing-status" hidden></span>
+      </th>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+        <s class="course-pricing-old">160 000 ₽</s>
+        <strong class="course-pricing-amount">100 000 ₽</strong>
+        <span class="course-pricing-note">Предоплата 50 000 ₽</span>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%20100%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20160000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Хочу зафиксировать эту цену. Полный курс за 100 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
+      </td>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+        <s class="course-pricing-old">50 000 ₽</s>
+        <strong class="course-pricing-amount">29 000 ₽</strong>
+        <span class="course-pricing-note">Предоплата 14 500 ₽</span>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%2029%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2050000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Хочу зафиксировать эту цену. Индивидуальный курс за 29 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
+      </td>
+    </tr>
+    <tr role="row" data-starts="2026-12-21T00:00:00+07:00">
+      <th scope="row" role="rowheader">
+        <span class="course-pricing-date">21–31 декабря</span>
+        <span class="course-pricing-note">Включительно</span>
+        <span class="course-pricing-status" hidden></span>
+      </th>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+        <s class="course-pricing-old">160 000 ₽</s>
+        <strong class="course-pricing-amount">120 000 ₽</strong>
+        <span class="course-pricing-note">Предоплата 60 000 ₽</span>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%20120%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20160000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Хочу зафиксировать эту цену. Полный курс за 120 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
+      </td>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+        <s class="course-pricing-old">50 000 ₽</s>
+        <strong class="course-pricing-amount">35 000 ₽</strong>
+        <span class="course-pricing-note">Предоплата 17 500 ₽</span>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%2035%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2050000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Хочу зафиксировать эту цену. Индивидуальный курс за 35 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
+      </td>
+    </tr>
+    <tr role="row" data-starts="2027-01-01T00:00:00+07:00">
+      <th scope="row" role="rowheader">
+        <span class="course-pricing-date">С 1 января</span>
+        <span class="course-pricing-note">2027 года</span>
+        <span class="course-pricing-status" hidden></span>
+      </th>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+        <strong class="course-pricing-amount">160 000 ₽</strong>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%B7%D0%B0%20160%27000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Записаться на курс. Полный курс за 160 000 ₽">ЗАПИСАТЬСЯ НА КУРС</a>
+      </td>
+      <td role="cell">
+        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+        <strong class="course-pricing-amount">50 000 ₽</strong>
+        <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%B7%D0%B0%2050%27000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener noreferrer" data-course-contact hidden
+           aria-label="Записаться на курс. Индивидуальный курс за 50 000 ₽">ЗАПИСАТЬСЯ НА КУРС</a>
+      </td>
+    </tr>
+  </tbody>
+  </table>
+  <p class="course-pricing-terms" id="course-pricing-terms">Чтобы зафиксировать декабрьскую цену, внеси 50% до окончания выбранного периода. Остаток оплати в 2027 году перед обучением. Даты указаны по времени Барнаула.</p>
+  <noscript><p class="course-pricing-terms"><a class="course-telegram" href="https://t.me/kurakoveb">Уточнить стоимость в Telegram</a></p></noscript>
+</div>
+</section>
+
+<section id="course-cases" aria-labelledby="course-cases-title">
+<div class="wrap">
+  <h2 id="course-cases-title">Кейсы участников курса</h2>
+  <div class="course-case-grid">
+    <article class="course-case">
+      <h3>Заявки на закупку</h3>
+      <blockquote>«Полностью автоматизировал заполнение заявок для закупок!»</blockquote>
+      <footer><strong>Вадим</strong> · участник курса, сотрудник сети общепита</footer>
+    </article>
+    <article class="course-case">
+      <h3>Составление смет</h3>
+      <blockquote>«Собрала систему автоматического составления смет, сделала веб интерфейс, проверяю на уже сделанной смете к договору, всё работает, спасибо !! классно!!»</blockquote>
+      <footer><strong>Ирина</strong> · участник курса, сотрудник строительной компании</footer>
+    </article>
+  </div>
+</div>
+</section>
+</div>
+
+<section id="services"><div class="wrap"><h2>Какие задачи можно передать ИИ</h2><ul class="service-list">
+<li><a href="/services/ai-1c/">Подключение ИИ к 1С</a><p>Подключаю ИИ к 1С через MCP в режиме чтения. Руководитель задаёт вопрос о долгах, продажах или запасах и получает ответ с периодом и источником расчёта.</p></li>
+<li><a href="/services/1c-development/">Доработка 1С с помощью ИИ-агентов</a><p>Разрабатываю расширения для конкретного релиза 1С. Агент помогает писать код, а пользователь принимает изменение по своему рабочему сценарию на тестовой базе.</p></li>
+<li><a href="/services/ai-correspondence/">Автоматизация корпоративной переписки</a><p>Настраиваю разбор входящей почты, маршрутизацию и подготовку ответов. Сотрудник видит исходное письмо, предложенный текст и причину передачи обращения в его отдел.</p></li>
+<li><a href="/services/document-processing/">Обработка заявок из PDF и Excel для 1С</a><p>Настраиваю перенос позиций из заявок в проект документа 1С. Сотрудник получает строки заказа, исходное вложение и список расхождений, требующих решения.</p></li>
+<li><a href="/services/speech-ai/">Расшифровка совещаний и протоколы встреч</a><p>Помогаю командам превращать записи встреч в протоколы и списки поручений. Для работы с совещаниями есть готовый продукт Деловойс. Для внутренних процессов можно спроектировать отдельное голосовое решение.</p></li>
+<li><a href="/services/business-analytics/">Управленческая аналитика по данным предприятия</a><p>Помогаю руководителю разобраться в изменениях продаж, запасов, себестоимости и долгов. Учётная система даёт исходные суммы, а анализ помогает найти операции, которые объясняют отклонение.</p></li>
+</ul>
+<p class="section-links"><a href="/services/">Все услуги</a> · <a href="/guides/first-ai-pilot/">Как выбрать первый процесс</a> · <a href="/about/">Об эксперте</a></p></div></section>
+
 <section id="referral-program" data-screen-label="Партнёрская программа" aria-label="Реферальная программа курса">
 <div class="wrap"><div class="referral-layout">
 <div class="fi">
@@ -1050,7 +1279,7 @@ section[id] { scroll-margin-top:74px; }
 </div>
 <div class="referral-rewards fi d1" aria-label="Размеры партнёрского вознаграждения">
 <div class="referral-reward"><span>Корпоративный курс<br>по цене 160 000 ₽</span><strong>24 000 ₽</strong></div>
-<div class="referral-reward"><span>Индивидуальный курс<br>40 000 ₽</span><strong>6 000 ₽</strong></div>
+<div class="referral-reward"><span>Индивидуальный курс<br>по цене 50 000 ₽</span><strong>7 500 ₽</strong></div>
 </div>
 </div></div>
 </section>
@@ -1391,7 +1620,24 @@ section[id] { scroll-margin-top:74px; }
 <script>
 const nav=document.getElementById('nav');
 const mcta=document.getElementById('mcta');
-window.addEventListener('scroll',()=>{nav.classList.toggle('on',window.scrollY>60);if(mcta)mcta.classList.toggle('on',window.scrollY>560)},{passive:true});
+const courseProgram=document.querySelector('.course-program');
+const mobileCta=window.matchMedia('(max-width:760px)');
+function updateFixedNavigation(){
+  nav.classList.toggle('on',window.scrollY>60);
+  if(!mobileCta.matches||window.scrollY<=560){
+    mcta.classList.remove('on');
+    mcta.inert=true;
+    return;
+  }
+  const course=courseProgram.getBoundingClientRect();
+  const buttonTop=window.innerHeight-mcta.offsetHeight;
+  const courseAtButton=course.top<window.innerHeight&&course.bottom>buttonTop;
+  mcta.classList.toggle('on',!courseAtButton);
+  mcta.inert=courseAtButton;
+}
+updateFixedNavigation();
+window.addEventListener('scroll',updateFixedNavigation,{passive:true});
+window.addEventListener('resize',updateFixedNavigation,{passive:true});
 const mob=document.getElementById('mob');
 const burger = document.getElementById('burger');
 burger.addEventListener('click', () => {
@@ -1438,48 +1684,57 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
  if(note&&label){label.textContent=code;note.hidden=false}
  const message='Здравствуйте! Интересует ваш практический курс по ИИ. Я пришёл по рекомендации партнёра. Код рекомендации: '+code+'.';
  const url='https://t.me/kurakoveb?text='+encodeURIComponent(message);
- /* Preserve code for contact through any of the site's existing Telegram CTAs.
-    Do not change the separate button for partners requesting a referral link. */
- document.querySelectorAll('a[href="https://t.me/kurakoveb"]').forEach(link=>{
-  link.href=url;
+ /* Include the partner code in the draft while preserving the selected course and price. */
+ document.querySelectorAll('a[href="https://t.me/kurakoveb"],a[data-course-contact]').forEach(link=>{
+  if(link.hasAttribute('data-course-contact')){
+   const draft=new URL(link.href);
+   draft.searchParams.set('text',draft.searchParams.get('text')+'. Код рекомендации: '+code+'.');
+   link.href=draft.href;
+  }else{
+   link.href=url;
+  }
   link.addEventListener('click',()=>{
    if(typeof ym==='function')try{ym(113907085,'reachGoal','course_referral_contact',{partner_code:code})}catch(_){}
   });
  });
 })();
 
-/* Limited promotion: through November 18, 2026 in Barnaul (UTC+7).
-   At midnight Nov 19 the sale, sticker and timer disappear automatically. */
+/* Course prices change at midnight in Barnaul. */
 (function(){
- const promo=document.getElementById('course-sale');
- const regular=document.getElementById('course-regular-price');
- const display=document.getElementById('course-countdown');
- const sticker=document.getElementById('course-blackfriday');
- if(!promo||!regular||!display)return;
- const deadline=Date.parse('2026-11-19T00:00:00+07:00');
- const pad=x=>String(x).padStart(2,'0');
+ const rows=[...document.querySelectorAll('.course-pricing-table tbody tr')];
+ const starts=rows.map(row=>row.dataset.starts ? Date.parse(row.dataset.starts) : -Infinity);
+ const sticker=document.getElementById('course-sale-sticker');
+ const title=document.getElementById('course-pricing-title');
+ const sale=document.getElementById('course-pricing-sale');
+ const start=document.getElementById('course-pricing-start');
+ const terms=document.getElementById('course-pricing-terms');
+ const saleTitle=title.textContent;
  let timer;
- const render=()=>{
-  const remaining=Math.max(0,deadline-Date.now());
-  if(!remaining){
-    promo.classList.remove('is-active');
-    if(sticker)sticker.classList.remove('is-active');
-    regular.style.display='';
-    if(timer)clearInterval(timer);
-    return;
+ function render(){
+  clearTimeout(timer);
+  const now=Date.now();
+  const current=starts.filter(date=>date<=now).length-1;
+  const saleEnded=current===rows.length-1;
+  sale.hidden=start.hidden=terms.hidden=sticker.hidden=saleEnded;
+  title.textContent=saleEnded ? 'Стоимость курса' : saleTitle;
+
+  rows.forEach((row,index)=>{
+   const isCurrent=index===current;
+   const expired=index<current;
+   const status=row.querySelector('.course-pricing-status');
+   row.classList.toggle('is-current',isCurrent);
+   row.classList.toggle('is-expired',expired);
+   status.hidden=!isCurrent&&!expired;
+   status.textContent=isCurrent ? 'Действует сейчас' : 'Предложение завершилось';
+   row.querySelectorAll('[data-course-contact]').forEach(link=>{link.hidden=!isCurrent});
+  });
+
+  if(!saleEnded){
+   timer=setTimeout(render,starts[current+1]-now);
   }
-  promo.classList.add('is-active');
-  if(sticker)sticker.classList.add('is-active');
-  regular.style.display='none';
-  const seconds=Math.ceil(remaining/1000);
-  const days=Math.floor(seconds/86400);
-  const hours=Math.floor(seconds%86400/3600);
-  const minutes=Math.floor(seconds%3600/60);
-  const secs=seconds%60;
-  display.textContent=days+' д '+pad(hours)+' ч '+pad(minutes)+' мин '+pad(secs)+' сек';
- };
+ }
  render();
- if(Date.now()<deadline)timer=setInterval(render,1000);
+ window.addEventListener('pageshow',render);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
 
@@ -1512,7 +1767,7 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
   else if(e.key==='ArrowLeft'){e.preventDefault();show(active-1)}
  });
  if(reduced||!('IntersectionObserver' in window)){shell.classList.add('is-open')}
- else{const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){shell.classList.add('is-open');obs.disconnect();break}}},{threshold:.2});obs.observe(root)}
+ else{const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){shell.classList.add('is-open');obs.disconnect();break}}},{threshold:.2});obs.observe(root.querySelector('.course-stage'))}
 })();
 
 ;
