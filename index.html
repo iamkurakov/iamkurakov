@@ -122,7 +122,7 @@ nav.on .nav-logo{opacity:1;pointer-events:auto}
 @media(max-width:900px){.case-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.case-grid{grid-template-columns:1fr}}
 
-/* DELOVOICE — full image, centered and scaled without crop */
+/* Featured cases — full image, centered without crop */
 .case-spotlight{
   grid-column:1/-1;
   display:flex;flex-direction:column;min-width:0;
@@ -285,20 +285,6 @@ nav.on .nav-logo{opacity:1;pointer-events:auto}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .34s ease}
 .faq-a-in{padding:0 30px 28px;font-size:15px;color:var(--t2);line-height:1.75;max-width:660px;text-wrap:pretty}
 .faq-a-in strong{color:var(--t);font-weight:400}
-
-/* PERSON */
-#person{background:var(--bg)}
-.person-header{margin-bottom:38px}
-.person-header .label{display:block;margin-bottom:14px}
-.person-photo-wide{width:100%;border-radius:20px;overflow:hidden;margin-bottom:36px;position:relative}
-.person-photo-wide img{width:100%;height:440px;object-fit:cover;object-position:center 55%;display:block}
-.person-cap{position:absolute;bottom:16px;right:20px;background:rgba(9,8,11,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--t2);font-size:12px;letter-spacing:.05em;padding:5px 14px;border-radius:100px}
-.person-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.person-c{background:var(--bg1);border:1px solid var(--br);border-radius:var(--r);padding:28px 26px;transition:border-color .25s,transform .25s}
-.person-c:hover{border-color:var(--br2);transform:translateY(-3px)}
-.person-c h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-bottom:8px}
-.person-c p{font-size:14px;color:var(--t2);line-height:1.68}
-@media(max-width:768px){.person-grid{grid-template-columns:1fr}.person-photo-wide img{height:300px}}
 
 /* FOOTER */
 footer{border:none;padding:0;background:none}
@@ -638,7 +624,7 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   .faq-a-in{padding:0 22px 24px;font-size:15px}
   .foot-cta{padding:56px 0 40px}
   .foot-cell{padding:26px 24px}
-  .person-c:hover,.foot-cell:hover{transform:none}
+  .foot-cell:hover{transform:none}
   .foot-i{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media(max-width:420px){
@@ -649,7 +635,7 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   .case-body h3{font-size:20px}
 }
 @media(hover:none){
-  .case-card:hover,.person-c:hover,.foot-cell:hover,.proc-step:hover,.pb-btn:hover,.btn:hover{transform:none}
+  .case-card:hover,.foot-cell:hover,.proc-step:hover,.pb-btn:hover,.btn:hover{transform:none}
   a:active,button:active{opacity:.72}
 }
 body{-webkit-tap-highlight-color:rgba(201,127,58,.18)}
@@ -799,64 +785,71 @@ body{-webkit-tap-highlight-color:rgba(201,127,58,.18)}
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Система прогнозирования поставок в торговую сеть",
-          "description": "Автоматическая аналитика данных и прогноз поставок продуктов питания в крупную продуктовую сеть из сотни торговых точек."
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Прибылятор",
-          "description": "Каталог калькуляторов для собственников и руководителей: 15 направлений бизнеса, моментальный прогноз потенциальной прибыли.",
-          "url": "https://iamkurakov.github.io/pribylyator/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Идеал Сервис",
-          "description": "Система расчёта заказов на натяжные потолки: расчёт стоимости по замеру, коммерческое предложение клиенту и наряд монтажнику."
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
           "name": "Сказ на заказ",
           "description": "AI-проект персональных книг по фото героя: 200+ книг, генерация за 80–90 секунд, печать и доставка по России.",
           "url": "https://skaznazakaz.ru"
         },
         {
           "@type": "ListItem",
+          "position": 2,
+          "name": "Деловойс",
+          "description": "Приватный помощник на встречах: расшифровка разговоров, задачи и договорённости, память о предыдущих встречах.",
+          "url": "https://delovoice.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Система прогнозирования поставок в торговую сеть",
+          "description": "Автоматическая аналитика данных и прогноз поставок продуктов питания в крупную продуктовую сеть из сотни торговых точек."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Прибылятор",
+          "description": "Каталог калькуляторов для собственников и руководителей: 15 направлений бизнеса, моментальный прогноз потенциальной прибыли.",
+          "url": "https://iamkurakov.github.io/pribylyator/"
+        },
+        {
+          "@type": "ListItem",
           "position": 5,
+          "name": "Идеал Сервис",
+          "description": "Система расчёта заказов на натяжные потолки: расчёт стоимости по замеру, коммерческое предложение клиенту и наряд монтажнику."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "name": "Fevita",
           "description": "Онлайн-чекап женского здоровья: технологическая архитектура платформы и внедрение AI в клинический процесс. Роль — CTO.",
           "url": "https://fevita.ru"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Авиасимулятор по одному промпту",
           "description": "Игра для сына, созданная одним промптом: 3D-симулятор лёгкого самолёта над городом, работает в браузере.",
           "url": "https://iamkurakov.github.io/game_flight/"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "Маркетинг двух интеллектов",
           "description": "Агентство по построению виртуальных академий бренда и созданию виртуальных сотрудников."
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Место пасты",
           "description": "Ресторан свежей домашней пасты в Барнауле. Премия 2GIS «Открытие года» 2019, награды администрации города 2019 и 2020."
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "Ели-худели",
           "description": "Доставка полезного питания и франшизная сеть в 42 городах СНГ."
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Дачные истории",
           "description": "Ресторан с уникальной концепцией: идентичность, атмосфера, команда и запуск операционной модели."
         }
@@ -1256,17 +1249,6 @@ section[id] { scroll-margin-top:74px; }
   </div>
 </div>
 </section>
-</div>
-
-<section id="services"><div class="wrap"><h2>Какие задачи можно передать ИИ</h2><ul class="service-list">
-<li><a href="/services/ai-1c/">Подключение ИИ к 1С</a><p>Подключаю ИИ к 1С через MCP в режиме чтения. Руководитель задаёт вопрос о долгах, продажах или запасах и получает ответ с периодом и источником расчёта.</p></li>
-<li><a href="/services/1c-development/">Доработка 1С с помощью ИИ-агентов</a><p>Разрабатываю расширения для конкретного релиза 1С. Агент помогает писать код, а пользователь принимает изменение по своему рабочему сценарию на тестовой базе.</p></li>
-<li><a href="/services/ai-correspondence/">Автоматизация корпоративной переписки</a><p>Настраиваю разбор входящей почты, маршрутизацию и подготовку ответов. Сотрудник видит исходное письмо, предложенный текст и причину передачи обращения в его отдел.</p></li>
-<li><a href="/services/document-processing/">Обработка заявок из PDF и Excel для 1С</a><p>Настраиваю перенос позиций из заявок в проект документа 1С. Сотрудник получает строки заказа, исходное вложение и список расхождений, требующих решения.</p></li>
-<li><a href="/services/speech-ai/">Расшифровка совещаний и протоколы встреч</a><p>Помогаю командам превращать записи встреч в протоколы и списки поручений. Для работы с совещаниями есть готовый продукт Деловойс. Для внутренних процессов можно спроектировать отдельное голосовое решение.</p></li>
-<li><a href="/services/business-analytics/">Управленческая аналитика по данным предприятия</a><p>Помогаю руководителю разобраться в изменениях продаж, запасов, себестоимости и долгов. Учётная система даёт исходные суммы, а анализ помогает найти операции, которые объясняют отклонение.</p></li>
-</ul>
-<p class="section-links"><a href="/services/">Все услуги</a> · <a href="/guides/first-ai-pilot/">Как выбрать первый процесс</a> · <a href="/about/">Об эксперте</a></p></div></section>
 
 <section id="referral-program" data-screen-label="Партнёрская программа" aria-label="Реферальная программа курса">
 <div class="wrap"><div class="referral-layout">
@@ -1283,6 +1265,17 @@ section[id] { scroll-margin-top:74px; }
 </div>
 </div></div>
 </section>
+</div>
+
+<section id="services"><div class="wrap"><h2>Какие задачи можно передать ИИ</h2><ul class="service-list">
+<li><a href="/services/ai-1c/">Подключение ИИ к 1С</a><p>Подключаю ИИ к 1С через MCP в режиме чтения. Руководитель задаёт вопрос о долгах, продажах или запасах и получает ответ с периодом и источником расчёта.</p></li>
+<li><a href="/services/1c-development/">Доработка 1С с помощью ИИ-агентов</a><p>Разрабатываю расширения для конкретного релиза 1С. Агент помогает писать код, а пользователь принимает изменение по своему рабочему сценарию на тестовой базе.</p></li>
+<li><a href="/services/ai-correspondence/">Автоматизация корпоративной переписки</a><p>Настраиваю разбор входящей почты, маршрутизацию и подготовку ответов. Сотрудник видит исходное письмо, предложенный текст и причину передачи обращения в его отдел.</p></li>
+<li><a href="/services/document-processing/">Обработка заявок из PDF и Excel для 1С</a><p>Настраиваю перенос позиций из заявок в проект документа 1С. Сотрудник получает строки заказа, исходное вложение и список расхождений, требующих решения.</p></li>
+<li><a href="/services/speech-ai/">Расшифровка совещаний и протоколы встреч</a><p>Помогаю командам превращать записи встреч в протоколы и списки поручений. Для работы с совещаниями есть готовый продукт Деловойс. Для внутренних процессов можно спроектировать отдельное голосовое решение.</p></li>
+<li><a href="/services/business-analytics/">Управленческая аналитика по данным предприятия</a><p>Помогаю руководителю разобраться в изменениях продаж, запасов, себестоимости и долгов. Учётная система даёт исходные суммы, а анализ помогает найти операции, которые объясняют отклонение.</p></li>
+</ul>
+<p class="section-links"><a href="/services/">Все услуги</a> · <a href="/guides/first-ai-pilot/">Как выбрать первый процесс</a> · <a href="/about/">Об эксперте</a></p></div></section>
 
 <section id="cases" data-screen-label="Кейсы">
 <div class="wrap">
@@ -1291,6 +1284,18 @@ section[id] { scroll-margin-top:74px; }
 <p class="lead">Каждый — от идеи до работающей системы. Не консультации со стороны, а личная ответственность за результат.</p>
 </div>
 <div class="case-grid">
+
+<a class="case-spotlight fi" href="https://skaznazakaz.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сказ на заказ — открыть сайт проекта">
+<div class="case-spotlight-media"><img src="img/case-skaz.webp" width="820" height="461" alt="Сказ на заказ — AI-проект персональных книг по фото" loading="lazy" decoding="async"></div>
+<div class="case-spotlight-content">
+<div class="case-spotlight-kicker">AI-да книга!</div>
+<div class="case-spotlight-head"><h3>Сказ на заказ</h3><span class="case-spotlight-link">Перейти на skaznazakaz.ru ↗</span></div>
+<div class="case-spotlight-copy">
+<p>AI-проект персональных книг по фото героя. Продуктовая логика, автоматизированный механизм генерации, бизнес-модель и процесс выпуска.</p>
+<p><strong>200+ книг</strong> · генерация за 80–90 секунд · печать и доставка по России</p>
+</div>
+</div>
+</a>
 
 <a class="case-spotlight fi" href="https://delovoice.ru/" target="_blank" rel="noopener noreferrer" aria-label="DeloVoice — открыть сайт проекта">
 <div class="case-spotlight-media"><img src="img/case-delovoice.webp" width="1200" height="675" alt="DeloVoice — иллюстрация системы с микрофонами на фоне морского пейзажа" loading="lazy" decoding="async"></div>
@@ -1343,16 +1348,6 @@ section[id] { scroll-margin-top:74px; }
 <div class="case-res">Замер → стоимость → <strong>КП и наряд за минуты</strong> вместо ручных расчётов</div>
 </div>
 </div>
-
-<a href="https://skaznazakaz.ru" class="case-card fi d1" target="_blank" rel="noopener">
-<div class="case-img"><img src="img/case-skaz.webp" alt="Сказ на заказ — AI-проект персональных книг по фото" loading="lazy" decoding="async"></div>
-<div class="case-body">
-<h3>Сказ на заказ</h3>
-<div class="case-role">AI-да книга!</div>
-<p>AI-проект персональных книг по фото героя. Продуктовая логика, автоматизированный механизм генерации, бизнес-модель и процесс выпуска.</p>
-<div class="case-res"><strong>200+ книг</strong> · генерация за 80–90 секунд · печать и доставка по России</div>
-</div>
-</a>
 
 <a href="https://fevita.ru" class="case-card fi d2" target="_blank" rel="noopener">
 <div class="case-img"><img src="img/case-fevita.webp" alt="Fevita — онлайн-чекап женского здоровья" loading="lazy" decoding="async"></div>
@@ -1569,22 +1564,6 @@ section[id] { scroll-margin-top:74px; }
 </div>
 </section>
 
-<section id="person" data-screen-label="Вне работы">
-<div class="wrap">
-<div class="person-header fi">
-<h2>Немного не про бизнес</h2>
-</div>
-<div class="person-photo-wide fi d1">
-<img src="img/cars.webp" alt="Из личной коллекции Евгения Куракова — советские автомобили" loading="lazy" decoding="async">
-<div class="person-cap">Из личной коллекции</div>
-</div>
-<div class="person-grid fi d2">
-<div class="person-c"><h3>Многодетный отец</h3><p>Семья — главный проект, в котором нет дедлайнов, зато есть по-настоящему долгосрочные цели.</p></div>
-<div class="person-c"><h3>Сибирская и русская кухня</h3><p>Изучаю региональные традиции, историю рецептур и кулинарную культуру Сибири и России.</p></div>
-<div class="person-c"><h3>Коллекционирование</h3><p>Современное искусство, русский рекламный плакат, старинная упаковка, советские автомобили.</p></div>
-</div>
-</div>
-</section>
 </main>
 
 <div id="mcta"><a href="https://t.me/kurakoveb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.9 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13.2l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1.4z"></path></svg>Обсудить задачу в Telegram</a></div>
