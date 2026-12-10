@@ -650,6 +650,45 @@ body{-webkit-tap-highlight-color:rgba(201,127,58,.18)}
   #mcta svg{width:17px;height:17px;fill:currentColor}
   footer .foot-bottom{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+
+/* ROI CALCULATOR */
+#ai-roi{background:var(--bg);border-top:1px solid var(--br)}
+#ai-roi .sh{max-width:850px}
+#ai-roi .roi-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:stretch}
+#ai-roi .roi-panel{min-width:0;padding:clamp(18px,3vw,36px);background:var(--bg2);border:1px solid var(--br);border-radius:var(--r)}
+#ai-roi .roi-panel h3{font-size:clamp(25px,2.6vw,36px);margin-bottom:24px}
+#ai-roi .roi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+#ai-roi .roi-field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px;color:var(--t2);line-height:1.45}
+#ai-roi .roi-field input[type=number]{width:100%;min-width:0;min-height:48px;padding:10px 12px;background:var(--bg1);border:1px solid var(--br2);border-radius:10px;color:var(--t);font:500 17px 'Jost',sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}
+#ai-roi input:focus-visible,#ai-roi summary:focus-visible{outline:2px solid var(--al);outline-offset:3px}
+#ai-roi .roi-range{grid-column:1/-1;padding-top:4px}
+#ai-roi .roi-range-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#ai-roi .roi-range-head output{color:var(--al);font-weight:600;white-space:nowrap}
+#ai-roi input[type=range]{width:100%;margin:4px 0;accent-color:var(--a);cursor:pointer;min-height:28px}
+#ai-roi .roi-note{font-size:13px;line-height:1.55;color:var(--t2)}
+#ai-roi .roi-error{color:#ffb5a6;font-size:14px;margin-top:12px}
+#ai-roi .roi-error[hidden]{display:none}
+#ai-roi .roi-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ai-roi .roi-metric{min-width:0;background:var(--bg1);border:1px solid var(--br);border-radius:var(--r);padding:clamp(12px,1.6vw,20px);display:flex;flex-direction:column;gap:9px}
+#ai-roi .roi-metric span{color:var(--t2);font-size:13px;line-height:1.4}
+#ai-roi .roi-metric output{font-family:'Jost',sans-serif;font-size:clamp(21px,2.4vw,34px);font-weight:600;line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere;color:var(--t);font-variant-numeric:tabular-nums}
+#ai-roi .roi-metric.roi-primary{grid-column:1/-1;background:var(--ap);border-color:rgba(201,127,58,.28)}
+#ai-roi .roi-primary output{color:var(--al);font-size:clamp(32px,4vw,52px)}
+#ai-roi .roi-metric output[data-negative=true]{color:#ffb5a6}
+#ai-roi .roi-bars{margin-top:24px;display:grid;gap:12px}
+#ai-roi .roi-bar-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--t2)}
+#ai-roi .roi-bar-head output{color:var(--t);font-variant-numeric:tabular-nums}
+#ai-roi .roi-track{height:8px;background:var(--bg3);border-radius:100px;overflow:hidden;margin-top:6px}
+#ai-roi .roi-fill{display:block;height:100%;background:var(--t3);border-radius:inherit;width:0}
+#ai-roi .roi-fill-after{background:var(--a)}
+#ai-roi .roi-method{margin-top:20px;color:var(--t2);font-size:14px;line-height:1.65}
+#ai-roi .roi-method summary{cursor:pointer;color:var(--t);width:fit-content}
+#ai-roi .roi-method p{margin-top:10px}
+#ai-roi .roi-disclaimer{margin-top:16px;max-width:850px}
+@media(max-width:850px){#ai-roi .roi-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#ai-roi .roi-fields{gap:14px 10px}#ai-roi .roi-field{font-size:13px}#ai-roi .roi-results{gap:8px}#ai-roi .roi-panel h3{margin-bottom:18px}}
+@media(max-width:350px){#ai-roi .roi-fields,#ai-roi .roi-results{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -1267,6 +1306,49 @@ section[id] { scroll-margin-top:74px; }
 </section>
 </div>
 
+
+<section id="ai-roi" data-screen-label="Калькулятор окупаемости" aria-labelledby="roi-title">
+<div class="wrap">
+<div class="sh">
+<span class="label">Экономика внедрения</span>
+<h2 id="roi-title">Калькулятор окупаемости<br>ИИ-автоматизации</h2>
+<p class="lead">Сколько времени и денег можно высвободить, если передать один рабочий процесс искусственному интеллекту? Введите свои данные и оцените экономику внедрения.</p>
+</div>
+<div class="roi-layout">
+<div class="roi-panel">
+<h3>Исходные данные</h3>
+<div class="roi-fields">
+<label class="roi-field" for="roi-n">Операций в месяц<input id="roi-n" type="number" min="0" step="1" value="600" inputmode="numeric" autocomplete="off"></label>
+<label class="roi-field" for="roi-cost">Полная стоимость часа, ₽<input id="roi-cost" type="number" min="0" step="any" value="700" inputmode="decimal" autocomplete="off"></label>
+<label class="roi-field" for="roi-before">Минут на операцию до ИИ<input id="roi-before" type="number" min="0" step="any" value="8" inputmode="decimal" autocomplete="off"></label>
+<label class="roi-field" for="roi-after">Минут после ИИ, с проверкой<input id="roi-after" type="number" min="0" step="any" value="3" inputmode="decimal" autocomplete="off"></label>
+<label class="roi-field" for="roi-op">Расходы на ИИ в месяц, ₽<input id="roi-op" type="number" min="0" step="any" value="6000" inputmode="decimal" autocomplete="off"></label>
+<label class="roi-field" for="roi-invest">Стоимость внедрения, ₽<input id="roi-invest" type="number" min="0" step="any" value="90000" inputmode="decimal" autocomplete="off"></label>
+<label class="roi-field roi-range" for="roi-r"><span class="roi-range-head"><span>Реализуемая ценность высвобожденного времени</span><output id="roi-percent" for="roi-r">70%</output></span><input id="roi-r" type="range" min="0" max="100" step="1" value="70"><span class="roi-note">Доля высвобожденного времени, которую компания действительно сможет использовать с экономической пользой.</span></label>
+</div>
+<p class="roi-error" id="roi-error" role="alert" hidden></p>
+</div>
+<div class="roi-panel">
+<h3>Результат расчёта</h3>
+<div class="roi-results" id="roi-results" aria-live="polite">
+<div class="roi-metric roi-primary"><span>Чистый эффект в месяц</span><output id="roi-net">18 500 ₽</output></div>
+<div class="roi-metric"><span>Высвобожденное время в месяц</span><output id="roi-hours">50 ч</output></div>
+<div class="roi-metric"><span>Простой срок окупаемости</span><output id="roi-payback">4,9 мес.</output></div>
+<div class="roi-metric"><span>Валовая ценность времени в месяц</span><output id="roi-gross">24 500 ₽</output></div>
+<div class="roi-metric"><span>Чистый эффект за первый год</span><output id="roi-year">132 000 ₽</output></div>
+</div>
+<div class="roi-bars" aria-label="Сравнение времени работы за месяц">
+<div><div class="roi-bar-head"><span>До автоматизации</span><output id="roi-time-before">80 ч</output></div><div class="roi-track" aria-hidden="true"><span class="roi-fill" id="roi-bar-before" style="width:100%"></span></div></div>
+<div><div class="roi-bar-head"><span>После автоматизации</span><output id="roi-time-after">30 ч</output></div><div class="roi-track" aria-hidden="true"><span class="roi-fill roi-fill-after" id="roi-bar-after" style="width:37.5%"></span></div></div>
+</div>
+</div>
+</div>
+<details class="roi-method"><summary>Как считается окупаемость</summary><p>Разница времени = количество операций × (минуты до − минуты после) / 60. Валовая ценность = разница часов × стоимость часа × реализуемая доля времени. Если процесс стал медленнее, дополнительные часы учитываются полностью. Чистый эффект = валовая ценность − ежемесячные расходы. Срок окупаемости = стоимость внедрения / положительный чистый месячный эффект. Эффект первого года = 12 × чистый месячный эффект − стоимость внедрения.</p></details>
+<p class="roi-note roi-disclaimer">Исходные цифры условные. Расчёт ориентировочный: высвобожденное время не всегда означает сокращение расходов. Налоги, дисконтирование и стоимость ошибок не учтены. Введённые данные не передаются калькулятором на сервер.</p>
+<noscript><p class="roi-note">Для интерактивного пересчёта включите JavaScript. Сейчас показан условный пример.</p></noscript>
+</div>
+</section>
+
 <section id="services"><div class="wrap"><h2>Какие задачи можно передать ИИ</h2><ul class="service-list">
 <li><a href="/services/ai-1c/">Подключение ИИ к 1С</a><p>Подключаю ИИ к 1С через MCP в режиме чтения. Руководитель задаёт вопрос о долгах, продажах или запасах и получает ответ с периодом и источником расчёта.</p></li>
 <li><a href="/services/1c-development/">Доработка 1С с помощью ИИ-агентов</a><p>Разрабатываю расширения для конкретного релиза 1С. Агент помогает писать код, а пользователь принимает изменение по своему рабочему сценарию на тестовой базе.</p></li>
@@ -1754,4 +1836,29 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
 </script>
 
 
+
+<script>
+/* ROI calculator: local-only calculations. */
+(function(){
+ const root=document.getElementById('ai-roi');if(!root)return;
+ const $=id=>root.querySelector('#roi-'+id);
+ const ids=['n','cost','before','after','op','invest','r'];
+ const out=['net','hours','payback','gross','year','time-before','time-after'];
+ const calculate=function calculate(n,c,b,a,o,i,r){if([n,c,b,a,o,i,r].some(v=>!Number.isFinite(v)||v<0)||r>100||!Number.isInteger(n))return null;const tb=n*b/60,ta=n*a/60,h=n*(b-a)/60,g=h*c*(h>=0?r/100:1),net=g-o,year=net*12-i,pay=net>0?i/net:null;if([tb,ta,h,g,net,year,...(pay===null?[]:[pay])].some(v=>!Number.isFinite(v)))return null;return {tb,ta,h,g,net,year,pay}};
+ const fmt=(v,d=0)=>v.toLocaleString('ru-RU',{maximumFractionDigits:d});
+ function render(){
+  const vals=ids.map(id=>$(id).valueAsNumber),result=calculate(...vals);
+  $('percent').textContent=fmt(vals[6])+'%';
+  $('error').hidden=!!result;
+  if(!result){$('error').textContent='Введите корректные неотрицательные числа. Количество операций должно быть целым.';out.forEach(id=>{$(id).textContent='—';$(id).removeAttribute('data-negative')});$('bar-before').style.width=$('bar-after').style.width='0%';return;}
+  const {tb,ta,h,g,net,year,pay}=result;
+  const values={net:fmt(net)+' ₽',hours:fmt(h,1)+' ч',payback:pay===null?'Не окупается':fmt(pay,1)+' мес.',gross:fmt(g)+' ₽',year:fmt(year)+' ₽','time-before':fmt(tb,1)+' ч','time-after':fmt(ta,1)+' ч'};
+  for(const id of out)$(id).textContent=values[id];
+  for(const [id,v] of [['net',net],['hours',h],['gross',g],['year',year]])$(id).dataset.negative=String(v<0);
+  const max=Math.max(tb,ta,1);
+  $('bar-before').style.width=tb/max*100+'%';$('bar-after').style.width=ta/max*100+'%';
+ }
+ ids.forEach(id=>$(id).addEventListener('input',render));render();
+})();
+</script>
 </body></html>
