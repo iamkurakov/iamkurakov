@@ -540,17 +540,18 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   background:radial-gradient(ellipse at 15% 15%,#272017,transparent 60%),var(--bg1);
   border-bottom:1px solid var(--br2);
 }
-.course-reviews {max-width:1000px;margin-top:clamp(22px,4vw,38px)}
+.course-reviews {
+  --review-cover:#282125;
+  --review-edge:#96734a;
+  isolation:isolate;
+  max-width:1000px;
+  margin-top:clamp(22px,4vw,38px);
+}
 .course-review-tabs {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:5px;
-  width:min(100%,470px);
-  margin-bottom:12px;
-  padding:5px;
-  border:1px solid #43362b;
-  border-radius:14px;
-  background:#191517;
+  display:flex;
+  align-items:flex-end;
+  width:min(calc(100% - var(--r)),490px);
+  margin-bottom:-1px;
 }
 .course-review-tab,.course-review-arrow {
   appearance:none;
@@ -561,28 +562,56 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   cursor:pointer;
 }
 .course-review-tab {
-  min-height:46px;
-  padding:8px 10px;
-  border-radius:9px;
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  min-height:47px;
+  padding:8px clamp(12px,2.4vw,24px);
+  border:1px solid #614a39;
+  border-bottom:0;
+  border-radius:15px 15px 0 0;
+  background:linear-gradient(180deg,#3c302d,#2d2324);
+  color:#d6bfa8;
   font-size:clamp(13px,1.5vw,16px);
   font-weight:600;
   line-height:1.2;
   text-wrap:balance;
+  transform:translateY(5px);
 }
-.course-review-tab:hover {background:#302722}
-.course-review-tab[aria-selected="true"] {background:var(--course-yellow);color:#251b0d}
+.course-review-tab+.course-review-tab {margin-left:-11px}
+.course-review-tab:not([aria-selected="true"]):hover {
+  background:#46362f;
+  color:#fff0d7;
+}
+.course-review-tab[aria-selected="true"] {
+  z-index:2;
+  min-height:58px;
+  padding-bottom:10px;
+  border-color:var(--review-edge);
+  background:var(--review-cover);
+  box-shadow:inset 0 2px #e9b869;
+  color:#ffda7c;
+  transform:none;
+}
 .course-review-tab:focus-visible,.course-review-arrow:focus-visible,.course-review-track:focus-visible {
   outline:2px solid #ffda7c;
   outline-offset:2px;
 }
+.course-review-tab:focus-visible {outline-offset:-5px}
 .course-review-panel {
+  position:relative;
   overflow:hidden;
   border:1px solid #43362b;
   border-radius:var(--r);
-  background:radial-gradient(ellipse at 0% 0%,#27222a,transparent 70%),#18161b;
+  background:linear-gradient(180deg,var(--review-cover),#18161b 72%);
 }
 .course-review-panel+.course-review-panel {margin-top:12px}
-.course-reviews[data-enhanced] .course-review-panel {margin-top:0}
+.course-reviews[data-enhanced] .course-review-panel {
+  z-index:1;
+  margin-top:0;
+  border-color:var(--review-edge);
+  border-top-left-radius:0;
+}
 .course-review-industry {margin:20px clamp(16px,4vw,42px) 0;color:#ffcb71;font-weight:600}
 .course-review-track {display:grid}
 .course-reviews[data-enhanced] .course-review-track {
