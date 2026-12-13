@@ -459,8 +459,8 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 .course-pricing-heading h2 {max-width:900px}
 .course-pricing-heading .lead {margin-top:10px;color:#e2ccae}
 .course-pricing-table {
+  display:block;
   width:100%;
-  table-layout:fixed;
   border:1px solid var(--pricing-line);
   border-spacing:0;
   border-radius:var(--r);
@@ -468,9 +468,12 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   background:#161318;
   text-align:left;
 }
-.course-pricing-table th,.course-pricing-table td {padding:clamp(14px,2.4vw,30px);vertical-align:top}
+.course-pricing-table thead,.course-pricing-table tbody {display:block}
+.course-pricing-table tr {display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.5fr))}
+.course-pricing-table th,.course-pricing-table td {min-width:0;padding:clamp(14px,2.4vw,30px)}
+.course-pricing-table th {text-align:left}
 .course-pricing-table thead th {background:#211a1a;font-weight:500;color:#dfc5a6}
-.course-pricing-table thead th:first-child {width:25%}
+.course-pricing-table tbody td {display:flex;flex-direction:column;align-items:flex-start}
 .course-pricing-table tbody th,.course-pricing-table tbody td {border-top:1px solid var(--pricing-line)}
 .course-pricing-table tr > :not(:first-child) {border-left:1px solid var(--pricing-line)}
 .course-pricing-table tbody th {font-weight:500}
@@ -494,10 +497,42 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   color:#231908;
   background:var(--course-yellow);
 }
-.course-pricing-status[hidden],.course-pricing-cta[hidden] {display:none}
+.course-pricing-status[hidden],.course-pricing-cta[hidden],.course-countdown[hidden] {display:none}
+.course-countdown {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(4px,.5vw,7px);
+  width:min(100%,184px);
+  margin-top:14px;
+  text-align:center;
+}
+.course-countdown-unit {display:grid;gap:4px;min-width:0}
+.course-countdown-value {
+  display:block;
+  position:relative;
+  padding:5px 0;
+  border:1px solid #544029;
+  border-radius:5px;
+  background:linear-gradient(#221b18 50%,#171211 50%);
+  box-shadow:0 2px 3px #0005;
+  color:#ffda7c;
+  font:600 clamp(14px,2.1vw,23px)/1.05 ui-monospace,'Courier New',monospace;
+  font-variant-numeric:tabular-nums;
+}
+.course-countdown-value::after {
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  height:1px;
+  background:#100b078c;
+  content:'';
+}
+.course-countdown-label {color:#dfc5a6;font-size:clamp(9px,1.1vw,11px);line-height:1.2}
 .course-pricing-old {display:block;color:#c6ad94;font-size:clamp(13px,1.65vw,18px);text-decoration-color:#f7ac70;text-decoration-thickness:1px}
 .course-pricing-amount {display:block;color:#fff0d7;font-size:clamp(22px,4.2vw,52px);font-weight:600;line-height:1.12;letter-spacing:-.045em;white-space:nowrap}
-.course-pricing-cta {margin-top:16px;max-width:100%;text-align:center;font-size:12px;line-height:1.25;text-wrap:balance}
+.course-pricing-table td:has(.course-pricing-cta:not([hidden])) .course-pricing-details {padding-bottom:16px}
+.course-pricing-cta {margin-top:auto;width:min(100%,258px);padding-inline:12px;text-align:center;font-size:12px;line-height:1.25;text-wrap:balance}
 .course-pricing-terms {margin-top:16px;max-width:730px;color:#e2ccae;font-size:clamp(14px,1.6vw,16px)}
 .course-pricing-format {display:none}
 #course-cases {background:var(--bg1);border-bottom:1px solid var(--br2)}
@@ -516,16 +551,18 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 .course-case footer {padding:14px 0 0;border-top:1px solid var(--br2);background:none;color:#c8b6a3;font-size:14px}
 .course-case footer strong {color:#ffcb71;font-weight:600}
 @media(max-width:640px) {
-  .course-pricing-table,.course-pricing-table tbody {display:block}
   .course-pricing-table thead {clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}
-  .course-pricing-table tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-pricing-table tbody tr {grid-template-columns:repeat(2,minmax(0,1fr))}
   .course-pricing-table tbody th {grid-column:1/-1}
   .course-pricing-table tbody th,.course-pricing-table tbody td {padding:12px 10px}
   .course-pricing-table tbody tr:first-child th {border-top:0}
   .course-pricing-table tr > td:first-of-type {border-left:0}
   .course-pricing-format {display:block;margin-bottom:7px;color:#dfc5a6;font-size:12px;line-height:1.25}
-  .course-pricing-cta {width:100%;padding:9px 6px;font-size:10px}
+  .course-pricing-cta {width:100%;min-height:56px;padding:9px 6px;font-size:10px}
   .course-case-grid {grid-template-columns:1fr}
+}
+@media(max-width:390px) {
+  .course-pricing-format {min-height:2.5em}
 }
 
 /* COURSE INCLUDES — five-part programme summary */
@@ -1204,19 +1241,29 @@ section[id] { scroll-margin-top:74px; }
         <span class="course-pricing-date">До 20 декабря</span>
         <span class="course-pricing-note">Включительно</span>
         <span class="course-pricing-status" hidden></span>
+        <div class="course-countdown" id="course-countdown" role="timer" aria-label="До конца предложения" hidden>
+          <span class="course-countdown-unit"><span class="course-countdown-value"></span><span class="course-countdown-label">дни</span></span>
+          <span class="course-countdown-unit"><span class="course-countdown-value"></span><span class="course-countdown-label">часы</span></span>
+          <span class="course-countdown-unit"><span class="course-countdown-value"></span><span class="course-countdown-label">мин</span></span>
+          <span class="course-countdown-unit"><span class="course-countdown-value"></span><span class="course-countdown-label">сек</span></span>
+        </div>
       </th>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
-        <s class="course-pricing-old">160 000 ₽</s>
-        <strong class="course-pricing-amount">100 000 ₽</strong>
-        <span class="course-pricing-note">Предоплата 50 000 ₽</span>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+          <s class="course-pricing-old">160 000 ₽</s>
+          <strong class="course-pricing-amount">100 000 ₽</strong>
+          <span class="course-pricing-note">Предоплата 50 000 ₽</span>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%20100%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20160000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Хочу зафиксировать эту цену. Полный курс за 100 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
       </td>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
-        <s class="course-pricing-old">50 000 ₽</s>
-        <strong class="course-pricing-amount">29 000 ₽</strong>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+          <s class="course-pricing-old">50 000 ₽</s>
+          <strong class="course-pricing-amount">29 000 ₽</strong>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%2029%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2050000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Хочу зафиксировать эту цену. Индивидуальный курс за 29 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
       </td>
@@ -1228,17 +1275,21 @@ section[id] { scroll-margin-top:74px; }
         <span class="course-pricing-status" hidden></span>
       </th>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
-        <s class="course-pricing-old">160 000 ₽</s>
-        <strong class="course-pricing-amount">120 000 ₽</strong>
-        <span class="course-pricing-note">Предоплата 60 000 ₽</span>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+          <s class="course-pricing-old">160 000 ₽</s>
+          <strong class="course-pricing-amount">120 000 ₽</strong>
+          <span class="course-pricing-note">Предоплата 60 000 ₽</span>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%20120%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20160000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Хочу зафиксировать эту цену. Полный курс за 120 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
       </td>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
-        <s class="course-pricing-old">50 000 ₽</s>
-        <strong class="course-pricing-amount">35 000 ₽</strong>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+          <s class="course-pricing-old">50 000 ₽</s>
+          <strong class="course-pricing-amount">35 000 ₽</strong>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D1%8E%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%2035%27000%20%D1%80%D1%83%D0%B1.%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2050000" target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Хочу зафиксировать эту цену. Индивидуальный курс за 35 000 ₽">ХОЧУ ЗАФИКСИРОВАТЬ ЭТУ ЦЕНУ</a>
       </td>
@@ -1250,14 +1301,18 @@ section[id] { scroll-margin-top:74px; }
         <span class="course-pricing-status" hidden></span>
       </th>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
-        <strong class="course-pricing-amount">160 000 ₽</strong>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Полный курс</span>
+          <strong class="course-pricing-amount">160 000 ₽</strong>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%B7%D0%B0%20160%27000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Записаться на курс. Полный курс за 160 000 ₽">ЗАПИСАТЬСЯ НА КУРС</a>
       </td>
       <td role="cell">
-        <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
-        <strong class="course-pricing-amount">50 000 ₽</strong>
+        <div class="course-pricing-details">
+          <span class="course-pricing-format" aria-hidden="true">Индивидуальный курс</span>
+          <strong class="course-pricing-amount">50 000 ₽</strong>
+        </div>
         <a class="course-telegram course-pricing-cta" href="https://t.me/kurakoveb?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%B7%D0%B0%2050%27000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener noreferrer" data-course-contact hidden
            aria-label="Записаться на курс. Индивидуальный курс за 50 000 ₽">ЗАПИСАТЬСЯ НА КУРС</a>
       </td>
@@ -1777,15 +1832,18 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
  const sale=document.getElementById('course-pricing-sale');
  const start=document.getElementById('course-pricing-start');
  const terms=document.getElementById('course-pricing-terms');
+ const countdown=document.getElementById('course-countdown');
+ const digits=[...countdown.querySelectorAll('.course-countdown-value')];
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const saleTitle=title.textContent;
+ let current=-1;
  let timer;
- function render(){
-  clearTimeout(timer);
-  const now=Date.now();
-  const current=starts.filter(date=>date<=now).length-1;
+
+ function renderPrices(){
   const saleEnded=current===rows.length-1;
   sale.hidden=start.hidden=terms.hidden=sticker.hidden=saleEnded;
   title.textContent=saleEnded ? 'Стоимость курса' : saleTitle;
+  countdown.hidden=current!==0;
 
   rows.forEach((row,index)=>{
    const isCurrent=index===current;
@@ -1797,9 +1855,36 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
    status.textContent=isCurrent ? 'Действует сейчас' : 'Предложение завершилось';
    row.querySelectorAll('[data-course-contact]').forEach(link=>{link.hidden=!isCurrent});
   });
+ }
 
-  if(!saleEnded){
-   timer=setTimeout(render,starts[current+1]-now);
+ function renderCountdown(remaining){
+  const seconds=Math.ceil(remaining/1000);
+  const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+  digits.forEach((digit,index)=>{
+   const value=String(values[index]).padStart(2,'0');
+   if(digit.textContent===value)return;
+   if(digit.textContent&&!reducedMotion.matches&&digit.animate){
+    digit.animate([{transform:'perspective(120px) rotateX(-55deg)'},{transform:'none'}],
+     {duration:180,easing:'ease-out'});
+   }
+   digit.textContent=value;
+  });
+ }
+
+ function render(){
+  clearTimeout(timer);
+  const now=Date.now();
+  const active=starts.filter(date=>date<=now).length-1;
+  if(active!==current){
+   current=active;
+   renderPrices();
+  }
+  const remaining=starts[current+1]-now;
+  if(current===0){
+   renderCountdown(remaining);
+   timer=setTimeout(render,remaining%1000||1000);
+  }else if(current<rows.length-1){
+   timer=setTimeout(render,remaining);
   }
  }
  render();
