@@ -648,6 +648,63 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 .course-review-author {display:block;margin-bottom:3px;color:#a9d5f0;font-size:14px;font-weight:600}
 .course-review-text {font-size:clamp(15px,1.65vw,19px);font-weight:400;line-height:1.55}
 .course-review-source {display:block;margin-top:8px;color:#b9c8d3;font-size:12px}
+.course-review-chat {
+  --message-accent:#9b4568;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:10px;
+  min-height:190px;
+  max-width:740px;
+  margin-top:clamp(16px,2.5vw,26px);
+  padding:clamp(12px,2.4vw,25px);
+  border:1px solid #e3ebc96b;
+  border-radius:16px;
+  background:
+    radial-gradient(ellipse at 6% 0%,#f2edc9bb,transparent 65%),
+    radial-gradient(circle,#3a62422c 1px,transparent 1.5px) 0 0/22px 22px,
+    radial-gradient(circle,#ffffff48 1px,transparent 2px) 11px 11px/22px 22px,
+    linear-gradient(135deg,#d9e6bd,#a3c7a6);
+  color:#1b2623;
+  font-family:system-ui,sans-serif;
+}
+.course-review-card:nth-child(2) .course-review-chat {--message-accent:#237379}
+.course-review-chat-label {
+  padding:3px 10px;
+  border-radius:100px;
+  background:#36543cf0;
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+}
+.course-review-chat .course-review-message {
+  justify-self:stretch;
+  max-width:none;
+  margin-top:0;
+}
+.course-review-chat .course-review-avatar {
+  width:clamp(24px,4vw,38px);
+  border-color:#fff8;
+  background:var(--message-accent);
+  color:#fff;
+  font-size:13px;
+}
+.course-review-chat .course-review-bubble {
+  padding:9px 13px 7px;
+  border-radius:13px 13px 13px 3px;
+  background:#fbfdfa;
+  box-shadow:0 1px 2px #28492f3b;
+  color:inherit;
+}
+.course-review-chat .course-review-author {color:var(--message-accent);font-size:13px}
+.course-review-chat .course-review-text {font-size:clamp(14px,1.5vw,17px);line-height:1.48}
+.course-review-chat .course-review-source {
+  margin-top:4px;
+  color:#536662;
+  font-size:11px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
 .course-review-controls {
   display:flex;
   align-items:center;
@@ -1467,23 +1524,30 @@ section[id] { scroll-margin-top:74px; }
       <p class="course-review-industry">Сеть общепита</p>
       <div class="course-review-track">
         <article class="course-review-card">
-          <h3>Заявки на закупку</h3>
-          <div class="course-review-message">
-            <span class="course-review-avatar" aria-hidden="true">В</span>
-            <div class="course-review-bubble">
-              <strong class="course-review-author">Вадим</strong>
-              <blockquote class="course-review-text">Полностью автоматизировал заполнение заявок для закупок!</blockquote>
+          <h3>Анализ списаний в iiko</h3>
+          <div class="course-review-chat">
+            <span class="course-review-chat-label">По переписке участников</span>
+            <div class="course-review-message">
+              <span class="course-review-avatar" aria-hidden="true">В</span>
+              <div class="course-review-bubble">
+                <strong class="course-review-author">Вадим</strong>
+                <p class="course-review-text">Настроил в GPT подробный анализ всех списаний по своему подразделению. Данные берутся прямо из iiko. Три раза в неделю получаю результаты пушем и в отдельном рабочем чате GPT.</p>
+                <span class="course-review-source">12:34–13:02</span>
+              </div>
             </div>
           </div>
         </article>
         <article class="course-review-card">
-          <h3>Ресторанная аналитика с телефона</h3>
-          <div class="course-review-message">
-            <span class="course-review-avatar" aria-hidden="true">Н</span>
-            <div class="course-review-bubble">
-              <strong class="course-review-author">Никита</strong>
-              <p class="course-review-text">ИИ-помощник отвечает на вопросы о продажах по данным iiko. Выгрузка обновляется каждые шесть часов. Если данных не хватает, помощник запрашивает их сам. Продажи можно проверить с телефона, даже когда ноутбук выключен.</p>
-              <span class="course-review-source">Кратко о кейсе</span>
+          <h3>Продажи ресторана с телефона</h3>
+          <div class="course-review-chat">
+            <span class="course-review-chat-label">По переписке участников</span>
+            <div class="course-review-message">
+              <span class="course-review-avatar" aria-hidden="true">Н</span>
+              <div class="course-review-bubble">
+                <strong class="course-review-author">Никита</strong>
+                <p class="course-review-text">Собрали своего ресторанного аналитика. Теперь могу с телефона в любое время посмотреть данные OLAP по продажам, даже если ноутбук выключен. Выгрузка обновляется раз в 6 часов. Если данных не хватает, ассистент сам запускает скрипт и подгружает нужное из iiko.</p>
+                <span class="course-review-source">15:55–15:57</span>
+              </div>
             </div>
           </div>
         </article>
