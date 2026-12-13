@@ -535,21 +535,153 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
 .course-pricing-cta {margin-top:auto;width:min(100%,258px);padding-inline:12px;text-align:center;font-size:12px;line-height:1.25;text-wrap:balance}
 .course-pricing-terms {margin-top:16px;max-width:730px;color:#e2ccae;font-size:clamp(14px,1.6vw,16px)}
 .course-pricing-format {display:none}
-#course-cases {background:var(--bg1);border-bottom:1px solid var(--br2)}
-.course-case-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(22px,4vw,38px)}
-.course-case {
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  padding:clamp(18px,3vw,34px);
-  border:1px solid var(--br2);
-  border-radius:var(--r);
-  background:var(--bg2);
+/* COURSE REVIEWS */
+#course-cases {
+  background:radial-gradient(ellipse at 15% 15%,#272017,transparent 60%),var(--bg1);
+  border-bottom:1px solid var(--br2);
 }
-.course-case h3 {font-size:clamp(25px,3vw,37px)}
-.course-case blockquote,.course-case .course-case-summary {flex:1;color:var(--t);font-size:clamp(15px,1.75vw,18px);font-weight:400}
-.course-case footer {padding:14px 0 0;border-top:1px solid var(--br2);background:none;color:#c8b6a3;font-size:14px}
-.course-case footer strong {color:#ffcb71;font-weight:600}
+.course-reviews {max-width:1000px;margin-top:clamp(22px,4vw,38px)}
+.course-review-tabs {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  width:min(100%,470px);
+  margin-bottom:12px;
+  padding:5px;
+  border:1px solid #43362b;
+  border-radius:14px;
+  background:#191517;
+}
+.course-review-tab,.course-review-arrow {
+  appearance:none;
+  border:1px solid transparent;
+  background:none;
+  color:#e2cdb7;
+  font:inherit;
+  cursor:pointer;
+}
+.course-review-tab {
+  min-height:46px;
+  padding:8px 10px;
+  border-radius:9px;
+  font-size:clamp(13px,1.5vw,16px);
+  font-weight:600;
+  line-height:1.2;
+  text-wrap:balance;
+}
+.course-review-tab:hover {background:#302722}
+.course-review-tab[aria-selected="true"] {background:var(--course-yellow);color:#251b0d}
+.course-review-tab:focus-visible,.course-review-arrow:focus-visible,.course-review-track:focus-visible {
+  outline:2px solid #ffda7c;
+  outline-offset:2px;
+}
+.course-review-panel {
+  overflow:hidden;
+  border:1px solid #43362b;
+  border-radius:var(--r);
+  background:radial-gradient(ellipse at 0% 0%,#27222a,transparent 70%),#18161b;
+}
+.course-review-panel+.course-review-panel {margin-top:12px}
+.course-reviews[data-enhanced] .course-review-panel {margin-top:0}
+.course-review-industry {margin:20px clamp(16px,4vw,42px) 0;color:#ffcb71;font-weight:600}
+.course-review-track {display:grid}
+.course-reviews[data-enhanced] .course-review-track {
+  grid-auto-flow:column;
+  grid-auto-columns:100%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+.course-review-track:focus-visible {outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference) {
+  .course-review-track {scroll-behavior:smooth}
+}
+.course-review-card {
+  min-width:0;
+  padding:clamp(20px,4vw,42px) clamp(14px,4vw,42px);
+  scroll-snap-align:start;
+}
+.course-review-card h3 {font-size:clamp(25px,3.4vw,40px);text-wrap:pretty}
+.course-review-message {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:end;
+  justify-items:start;
+  gap:9px;
+  max-width:800px;
+  margin-top:clamp(16px,2.5vw,26px);
+}
+.course-review-avatar {
+  display:grid;
+  place-items:center;
+  width:clamp(28px,4.5vw,42px);
+  aspect-ratio:1;
+  border:1px solid #806039;
+  border-radius:50%;
+  background:#403021;
+  color:#ffda7c;
+  font-size:clamp(13px,1.6vw,17px);
+  font-weight:600;
+}
+.course-review-bubble {
+  position:relative;
+  min-width:0;
+  max-width:100%;
+  padding:clamp(11px,2vw,19px) clamp(12px,2.5vw,23px);
+  border-radius:16px 16px 16px 3px;
+  background:#22313e;
+  color:#f4f1ed;
+  overflow-wrap:anywhere;
+}
+.course-review-bubble::before {
+  position:absolute;
+  bottom:0;
+  right:calc(100% - 1px);
+  width:9px;
+  height:9px;
+  border-radius:0 0 0 2px;
+  background:inherit;
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  content:'';
+}
+.course-review-author {display:block;margin-bottom:3px;color:#a9d5f0;font-size:14px;font-weight:600}
+.course-review-text {font-size:clamp(15px,1.65vw,19px);font-weight:400;line-height:1.55}
+.course-review-source {display:block;margin-top:8px;color:#b9c8d3;font-size:12px}
+.course-review-controls {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px clamp(14px,4vw,42px);
+  border-top:1px solid #43362b;
+  background:#181518;
+}
+.course-review-position {min-width:92px;color:#e2cdb7;font-size:13px;text-align:center}
+.course-review-arrow {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-color:#594637;
+  border-radius:50%;
+  background:#28211e;
+}
+.course-review-arrow::before {
+  width:9px;
+  height:9px;
+  border-top:2px solid currentColor;
+  border-right:2px solid currentColor;
+  transform:translateX(-2px) rotate(45deg);
+  content:'';
+}
+.course-review-arrow[data-step="-1"]::before {transform:translateX(2px) rotate(-135deg)}
+.course-review-arrow[aria-disabled="true"] {opacity:.45;cursor:default}
+.course-review-arrow:not([aria-disabled="true"]):hover {border-color:#ffcb71;color:#ffcb71}
+.course-reviews [hidden] {display:none}
+@media(max-width:640px) {
+  .course-review-controls {justify-content:center}
+}
 @media(max-width:640px) {
   .course-pricing-table thead {clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}
   .course-pricing-table tbody tr {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -559,7 +691,6 @@ a.foot-cell:hover{border-color:var(--a);transform:translateY(-4px);background:va
   .course-pricing-table tr > td:first-of-type {border-left:0}
   .course-pricing-format {display:block;margin-bottom:7px;color:#dfc5a6;font-size:12px;line-height:1.25}
   .course-pricing-cta {width:100%;min-height:56px;padding:9px 6px;font-size:10px}
-  .course-case-grid {grid-template-columns:1fr}
 }
 @media(max-width:390px) {
   .course-pricing-format {min-height:2.5em}
@@ -1327,27 +1458,73 @@ section[id] { scroll-margin-top:74px; }
 <section id="course-cases" aria-labelledby="course-cases-title">
 <div class="wrap">
   <h2 id="course-cases-title">Кейсы участников курса</h2>
-  <div class="course-case-grid">
-    <article class="course-case">
-      <h3>Заявки на закупку</h3>
-      <blockquote>«Полностью автоматизировал заполнение заявок для закупок!»</blockquote>
-      <footer><strong>Вадим</strong> · участник курса, сотрудник сети общепита</footer>
-    </article>
-    <article class="course-case">
-      <h3>Составление смет</h3>
-      <blockquote>«Собрала систему автоматического составления смет, сделала веб интерфейс, проверяю на уже сделанной смете к договору, всё работает, спасибо !! классно!!»</blockquote>
-      <footer><strong>Ирина</strong> · участник курса, сотрудник строительной компании</footer>
-    </article>
-    <article class="course-case">
-      <h3>Ресторанная аналитика с телефона</h3>
-      <p class="course-case-summary">ИИ-помощник отвечает на вопросы о продажах по данным iiko. Выгрузка обновляется каждые шесть часов. Если данных не хватает, помощник запрашивает их сам. Продажи можно проверить с телефона, даже когда ноутбук выключен.</p>
-      <footer><strong>Никита</strong> · участник курса</footer>
-    </article>
-    <article class="course-case">
-      <h3>3D-модель по голосовой команде</h3>
-      <p class="course-case-summary">В тесте ИИ по голосовой команде создал в AutoCAD эскиз стен с окнами и перенёс его в Revit, где задал высоту и материал стен. Следующая задача: оформление проектных листов в AutoCAD.</p>
-      <footer><strong>Менеджер</strong></footer>
-    </article>
+  <div class="course-reviews">
+    <div class="course-review-tabs" role="tablist" aria-label="Направления компаний" hidden>
+      <button class="course-review-tab" type="button" role="tab" id="course-review-tab-hospitality" aria-controls="course-review-hospitality" aria-selected="true">Сеть общепита</button>
+      <button class="course-review-tab" type="button" role="tab" id="course-review-tab-construction" aria-controls="course-review-construction" aria-selected="false" tabindex="-1">Строительная компания</button>
+    </div>
+    <div class="course-review-panel" id="course-review-hospitality" role="tabpanel" aria-labelledby="course-review-tab-hospitality">
+      <p class="course-review-industry">Сеть общепита</p>
+      <div class="course-review-track">
+        <article class="course-review-card">
+          <h3>Заявки на закупку</h3>
+          <div class="course-review-message">
+            <span class="course-review-avatar" aria-hidden="true">В</span>
+            <div class="course-review-bubble">
+              <strong class="course-review-author">Вадим</strong>
+              <blockquote class="course-review-text">Полностью автоматизировал заполнение заявок для закупок!</blockquote>
+            </div>
+          </div>
+        </article>
+        <article class="course-review-card">
+          <h3>Ресторанная аналитика с телефона</h3>
+          <div class="course-review-message">
+            <span class="course-review-avatar" aria-hidden="true">Н</span>
+            <div class="course-review-bubble">
+              <strong class="course-review-author">Никита</strong>
+              <p class="course-review-text">ИИ-помощник отвечает на вопросы о продажах по данным iiko. Выгрузка обновляется каждые шесть часов. Если данных не хватает, помощник запрашивает их сам. Продажи можно проверить с телефона, даже когда ноутбук выключен.</p>
+              <span class="course-review-source">Кратко о кейсе</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="course-review-controls" hidden>
+        <button class="course-review-arrow" type="button" data-step="-1" aria-label="Предыдущий отзыв"></button>
+        <p class="course-review-position" role="status"></p>
+        <button class="course-review-arrow" type="button" data-step="1" aria-label="Следующий отзыв"></button>
+      </div>
+    </div>
+    <div class="course-review-panel" id="course-review-construction" role="tabpanel" aria-labelledby="course-review-tab-construction">
+      <p class="course-review-industry">Строительная компания</p>
+      <div class="course-review-track">
+        <article class="course-review-card">
+          <h3>Составление смет</h3>
+          <div class="course-review-message">
+            <span class="course-review-avatar" aria-hidden="true">И</span>
+            <div class="course-review-bubble">
+              <strong class="course-review-author">Ирина</strong>
+              <blockquote class="course-review-text">Собрала систему автоматического составления смет, сделала веб интерфейс, проверяю на уже сделанной смете к договору, всё работает, спасибо !! классно!!</blockquote>
+            </div>
+          </div>
+        </article>
+        <article class="course-review-card">
+          <h3>3D-модель по голосовой команде</h3>
+          <div class="course-review-message">
+            <span class="course-review-avatar" aria-hidden="true">М</span>
+            <div class="course-review-bubble">
+              <strong class="course-review-author">Менеджер</strong>
+              <p class="course-review-text">В тесте ИИ по голосовой команде создал в AutoCAD эскиз стен с окнами и перенёс его в Revit, где задал высоту и материал стен. Следующая задача: оформление проектных листов в AutoCAD.</p>
+              <span class="course-review-source">Кратко о кейсе</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="course-review-controls" hidden>
+        <button class="course-review-arrow" type="button" data-step="-1" aria-label="Предыдущий отзыв"></button>
+        <p class="course-review-position" role="status"></p>
+        <button class="course-review-arrow" type="button" data-step="1" aria-label="Следующий отзыв"></button>
+      </div>
+    </div>
   </div>
 </div>
 </section>
@@ -1892,6 +2069,93 @@ window.matchMedia('(min-width:941px)').addEventListener('change', event => {
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
 
+
+/* Course reviews */
+(function(){
+ const reviews=document.querySelector('.course-reviews');
+ const tabs=[...reviews.querySelectorAll('[role="tab"]')];
+ const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ const tablist=reviews.querySelector('[role="tablist"]');
+
+ function selectTab(index){
+  tabs.forEach((tab,i)=>{
+   const selected=i===index;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   panels[i].hidden=!selected;
+  });
+ }
+
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectTab(index));
+  tab.addEventListener('keydown',event=>{
+   const destinations={
+    ArrowLeft:(index-1+tabs.length)%tabs.length,
+    ArrowRight:(index+1)%tabs.length,
+    Home:0,
+    End:tabs.length-1
+   };
+   if(!Object.hasOwn(destinations,event.key))return;
+   event.preventDefault();
+   const next=destinations[event.key];
+   selectTab(next);
+   tabs[next].focus();
+  });
+ });
+
+ reviews.dataset.enhanced='';
+ panels.forEach(panel=>{
+  panel.querySelector('.course-review-industry').hidden=true;
+  const track=panel.querySelector('.course-review-track');
+  const cards=[...track.querySelectorAll('.course-review-card')];
+  if(cards.length<2)return;
+  const controls=panel.querySelector('.course-review-controls');
+  const previous=controls.querySelector('[data-step="-1"]');
+  const next=controls.querySelector('[data-step="1"]');
+  const position=controls.querySelector('.course-review-position');
+  const last=cards.length-1;
+  let current=-1;
+
+  function updatePosition(index){
+   if(index===current)return;
+   current=index;
+   position.textContent=`Отзыв ${index+1} из ${cards.length}`;
+   previous.setAttribute('aria-disabled',String(index===0));
+   next.setAttribute('aria-disabled',String(index===last));
+   cards.forEach((card,i)=>card.setAttribute('aria-hidden',String(i!==index)));
+  }
+
+  function move(step){
+   const destination=current+step;
+   if(destination>=0&&destination<=last){
+    track.scrollTo({left:destination*track.clientWidth});
+   }
+  }
+
+  previous.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  track.addEventListener('scroll',()=>{
+   if(track.clientWidth){
+    const index=Math.round(track.scrollLeft/track.clientWidth);
+    updatePosition(Math.max(0,Math.min(last,index)));
+   }
+  },{passive:true});
+  track.addEventListener('keydown',event=>{
+   if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+   event.preventDefault();
+   move(event.key==='ArrowLeft'?-1:1);
+  });
+
+  track.tabIndex=0;
+  track.setAttribute('role','group');
+  track.setAttribute('aria-label','Отзывы участников');
+  updatePosition(0);
+  controls.hidden=false;
+ });
+
+ selectTab(0);
+ tablist.hidden=false;
+})();
 
 /* Course envelopes: scroll-triggered reveal, and close/reopen when changing slides. */
 (function(){
